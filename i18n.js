@@ -55,10 +55,8 @@ const translations = {
 
         // Featured
         'feat-eyebrow': '★ Latest release',
-        'feat-title': 'YouClip —',
-        'feat-title-em': 'AI that gets to the point.',
-        'feat-body': 'Drop a YouTube link, get a structured summary in seconds. My playground for SwiftUI animations, Combine streams, and StoreKit 2 — shipped solo in 2025.',
         'feat-cta': 'View on App Store',
+        'feat-more': 'See details',
 
         // Apps grid
         'work-eyebrow': 'My indie playground',
@@ -142,10 +140,8 @@ const translations = {
         'ch6-details': "• {count} apps publiées en solo sur l'App Store, de l'idée à la mise en ligne\n• IA embarquée sur l'iPhone avec Apple Foundation Models (YouClip, MealWise)\n• Widgets d'écran d'accueil et d'écran verrouillé avec WidgetKit et App Intents (Glyphwork)\n• Jeu de foot en SpriteKit et SceneKit (Golazo)\n• Monétisation avec StoreKit 2 et AdMob",
 
         'feat-eyebrow': '★ Dernière sortie',
-        'feat-title': 'YouClip —',
-        'feat-title-em': "l'IA qui va à l'essentiel.",
-        'feat-body': "Collez un lien YouTube, obtenez un résumé structuré en quelques secondes. Mon terrain de jeu pour les animations SwiftUI, les streams Combine et StoreKit 2 — publié en solo en 2025.",
         'feat-cta': "Voir sur l'App Store",
+        'feat-more': 'Voir la fiche',
 
         'work-eyebrow': 'Mon terrain de jeu indé',
         'work-title': '{count} apps,',

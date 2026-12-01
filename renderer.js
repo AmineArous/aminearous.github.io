@@ -132,6 +132,28 @@ function updateAppsGridCategories() {
     });
 }
 
+// ============ LATEST RELEASE ============
+// Always the newest app: the first entry of apps.js
+function renderFeature() {
+    const sec = document.getElementById('feature');
+    const a = apps[0];
+    if (!sec || !a) return;
+    sec.style.setProperty('--feat-accent', a.accent || 'var(--orange)');
+    const icon = sec.querySelector('.feat-icon');
+    icon.src = a.icon; icon.alt = a.name;
+    sec.querySelector('.feat-name').textContent = a.name;
+    sec.querySelector('.feat-cat').textContent = `${loc(a.c)} · ${a.y}`;
+    sec.querySelector('.feat-tagline').textContent = loc(a.tagline) || '';
+    sec.querySelector('.feat-desc').textContent = loc(a.desc) || '';
+    sec.querySelector('.feat-store').href = a.url;
+    sec.querySelector('.feat-more').onclick = (e) => { e.preventDefault(); openAppModal(a); };
+    const shot = sec.querySelector('.feat-shot');
+    const src = (loc(a.screenshots) || [])[0];
+    shot.onload = () => shot.classList.toggle('landscape', shot.naturalWidth > shot.naturalHeight);
+    if (src) { shot.src = src; shot.alt = `${a.name} screenshot`; }
+    shot.hidden = !src;
+}
+
 // ============ APP MODAL ============
 const modalEl = () => document.getElementById('app-modal');
 const backdropEl = () => document.getElementById('app-modal-backdrop');
@@ -337,6 +359,7 @@ function setLang(lang) {
     applyI18n();
     renderChapters();
     updateAppsGridCategories();
+    renderFeature();
     localStorage.setItem('preferred-lang', lang);
 }
 

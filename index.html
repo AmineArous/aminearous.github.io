@@ -256,19 +256,25 @@
 <!-- PINNED FEATURE -->
 <section class="pinned-feature" id="feature">
     <div class="inner">
+        <!-- Filled from apps[0] by renderFeature() in renderer.js -->
         <div class="reveal">
             <div class="apps-eyebrow" data-i18n="feat-eyebrow">★ Latest release</div>
-            <h2 class="serif" style="font-size:clamp(40px,6vw,72px);font-weight:600;letter-spacing:-0.03em;line-height:1;margin-top:14px"><span data-i18n="feat-title">YouClip —</span> <em style="color:var(--orange);font-style:italic" data-i18n="feat-title-em">AI that gets to the point.</em></h2>
-            <p style="font-size:17px;color:var(--ink-2);margin-top:18px;line-height:1.6;max-width:480px" data-i18n="feat-body">Drop a YouTube link, get a structured summary in seconds. My playground for SwiftUI animations, Combine streams, and StoreKit 2 — shipped solo in 2025.</p>
-            <div style="display:flex;gap:10px;margin-top:24px">
-                <a href="https://apps.apple.com/app/youclip-ai-video-summarizer/id6762062662" target="_blank" rel="noopener" style="padding:12px 22px;border-radius:100px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px"><span data-i18n="feat-cta">View on App Store</span> ↗</a>
+            <div class="feat-head">
+                <img class="feat-icon" alt=""/>
+                <div>
+                    <h2 class="feat-name serif"></h2>
+                    <div class="feat-cat"></div>
+                </div>
+            </div>
+            <p class="feat-tagline"></p>
+            <p class="feat-desc"></p>
+            <div class="feat-actions">
+                <a class="feat-store" target="_blank" rel="noopener"><span data-i18n="feat-cta">View on App Store</span> ↗</a>
+                <a class="feat-more" href="#" data-i18n="feat-more">See details</a>
             </div>
         </div>
-        <div class="icon-stack reveal delay-2">
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/1c/a0/b31ca06c-4ff0-1c74-29b1-d141485f1800/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" style="width:240px;height:240px;left:30%;top:20%;transform:rotate(-6deg);animation: float 5s ease-in-out infinite" alt="YouClip"/>
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/49/8b/65/498b655b-b13c-87a5-1f03-6f868117c7e6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" style="width:120px;height:120px;left:0%;top:55%;transform:rotate(8deg);animation:float 6s ease-in-out infinite 1s" alt="HabitPace"/>
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/21/7f/a7217fc7-dea0-357e-a374-9686de6d12b8/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" style="width:140px;height:140px;right:0%;top:0%;transform:rotate(10deg);animation:float 6.5s ease-in-out infinite 0.5s" alt="MealWise"/>
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/47/f0/b3/47f0b38a-717c-05c2-bc9f-8fb500a74f69/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" style="width:130px;height:130px;right:5%;bottom:5%;transform:rotate(-8deg);animation:float 7s ease-in-out infinite 1.5s" alt="PlayBlox"/>
+        <div class="feat-shot-wrap reveal delay-2">
+            <img class="feat-shot" alt=""/>
         </div>
     </div>
 </section>
