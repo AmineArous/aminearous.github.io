@@ -1,5 +1,44 @@
 const apps = [
     {
+        id: "kamelo",
+        name: "Kamelo",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/0f/2b/a60f2b31-7283-d97c-fccf-4df590e6b612/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        url: "https://apps.apple.com/app/kamelo-maze-puzzle-games/id6839576554",
+        category: "cat-games",
+        c: { en: "Puzzle · Maze", fr: "Puzzle · Labyrinthe" },
+        y: "2026",
+        accent: "#3090F0",
+        tagline: {
+            en: "Swipe a chameleon through 100 maze puzzles.",
+            fr: "Guidez un caméléon à travers 100 labyrinthes."
+        },
+        desc: {
+            en: "With one swipe, Kamelo the chameleon slides straight ahead to the first obstacle. Find the path to the exit, collect the stars, take a door's color from a puddle, and avoid holes, snakes and dragon fire.",
+            fr: "D'un geste, Kamelo le caméléon glisse tout droit jusqu'au premier obstacle. Trouvez la route vers la sortie, ramassez les étoiles, prenez la couleur d'une porte dans une flaque, et évitez les trous, les serpents et le feu des dragons."
+        },
+        features: {
+            en: ["100 levels across 5 worlds", "Color doors and puddles", "Springs, teleporters and flying arrows", "Watch the solution play out when stuck"],
+            fr: ["100 niveaux dans 5 mondes", "Portes et flaques de couleur", "Ressorts, téléporteurs et flèches volantes", "La solution se joue sous vos yeux si vous bloquez"]
+        },
+        tech: ["SwiftUI", "SpriteKit", "StoreKit 2", "AdMob"],
+        screenshots: {
+            en: [
+                "assets/kamelo-en1.jpg",
+                "assets/kamelo-en2.jpg",
+                "assets/kamelo-en3.jpg",
+                "assets/kamelo-en4.jpg",
+                "assets/kamelo-en5.jpg"
+            ],
+            fr: [
+                "assets/kamelo-fr1.jpg",
+                "assets/kamelo-fr2.jpg",
+                "assets/kamelo-fr3.jpg",
+                "assets/kamelo-fr4.jpg",
+                "assets/kamelo-fr5.jpg"
+            ]
+        }
+    },
+    {
         id: "blackdivision",
         name: "Black Division",
         icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/0f/e6/3e0fe627-6c0a-5faa-9474-e27ede619f68/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
@@ -426,12 +465,22 @@ const apps = [
             fr: ["3 niveaux de difficulté", "À deux sur le même appareil", "Game Center", "Retours haptiques"]
         },
         tech: ["SwiftUI", "GameKit"],
-        screenshots: [
-            "assets/Tictactoe1.png",
-            "assets/Tictactoe2.png",
-            "assets/Tictactoe3.png",
-            "assets/Tictactoe4.png"
-        ]
+        screenshots: {
+            en: [
+                "assets/tictactoe-en1.jpg",
+                "assets/tictactoe-en2.jpg",
+                "assets/tictactoe-en3.jpg",
+                "assets/tictactoe-en4.jpg",
+                "assets/tictactoe-en5.jpg"
+            ],
+            fr: [
+                "assets/tictactoe-fr1.jpg",
+                "assets/tictactoe-fr2.jpg",
+                "assets/tictactoe-fr3.jpg",
+                "assets/tictactoe-fr4.jpg",
+                "assets/tictactoe-fr5.jpg"
+            ]
+        }
     },
     {
         id: "warship",

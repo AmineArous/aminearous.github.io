@@ -491,7 +491,7 @@ nav.top .langbtn.active { background: var(--ink); color: var(--bg); }
   scrollbar-width: none;
 }
 .modal-gallery-wrap::-webkit-scrollbar { display: none; }
-.modal-gallery { display: flex; gap: 16px; padding-bottom: 8px; }
+.modal-gallery { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 8px; }
 .modal-shot {
   flex-shrink: 0;
   width: 220px;
