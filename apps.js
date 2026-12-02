@@ -39,6 +39,45 @@ const apps = [
         }
     },
     {
+        id: "puissance4",
+        name: "Puissance 4 Pro",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7b/98/45/7b9845ff-7150-d235-a18d-327547ac7c56/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        url: "https://apps.apple.com/app/4-in-a-row-pro-board-game/id423144706",
+        category: "cat-games",
+        c: { en: "Board game", fr: "Jeu de plateau" },
+        y: "2011",
+        accent: "#8A4DFF",
+        tagline: {
+            en: "The classic four-in-a-row, simple and clever.",
+            fr: "Le jeu de 4 en ligne, simple et malin."
+        },
+        desc: {
+            en: "Drop your tokens and line up 4 before your opponent, horizontally, vertically or diagonally. Play against the iPhone, with a friend on the same phone or nearby, or online through Game Center.",
+            fr: "Faites tomber vos jetons et alignez-en 4 avant votre adversaire, à l'horizontale, à la verticale ou en diagonale. Jouez contre l'iPhone, à deux sur le même téléphone ou à côté, ou en ligne avec Game Center."
+        },
+        features: {
+            en: ["3 levels against the iPhone", "Two players, nearby or online", "Toon, Pixel and Comic styles", "Game Center leaderboard"],
+            fr: ["3 niveaux contre l'iPhone", "À deux, à côté ou en ligne", "Styles Toon, Pixel et Comic", "Classement Game Center"]
+        },
+        tech: ["SwiftUI", "GameKit", "MultipeerConnectivity", "StoreKit 2", "AdMob"],
+        screenshots: {
+            en: [
+                "assets/puissance4-en1.jpg",
+                "assets/puissance4-en2.jpg",
+                "assets/puissance4-en3.jpg",
+                "assets/puissance4-en4.jpg",
+                "assets/puissance4-en5.jpg"
+            ],
+            fr: [
+                "assets/puissance4-fr1.jpg",
+                "assets/puissance4-fr2.jpg",
+                "assets/puissance4-fr3.jpg",
+                "assets/puissance4-fr4.jpg",
+                "assets/puissance4-fr5.jpg"
+            ]
+        }
+    },
+    {
         id: "blackdivision",
         name: "Black Division",
         icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/0f/e6/3e0fe627-6c0a-5faa-9474-e27ede619f68/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
