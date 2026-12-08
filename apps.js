@@ -413,13 +413,22 @@ const apps = [
             fr: ["Rythme flexible", "Beaux graphiques", "Synchronisation Apple Santé", "Widgets"]
         },
         tech: ["SwiftUI", "SwiftData", "HealthKit", "WidgetKit"],
-        screenshots: [
-            "assets/habitpace1.png",
-            "assets/habitpace2.png",
-            "assets/habitpace3.png",
-            "assets/habitpace4.png",
-            "assets/habitpace5.png"
-        ]
+        screenshots: {
+            en: [
+                "assets/rituo-en1.jpg",
+                "assets/rituo-en2.jpg",
+                "assets/rituo-en3.jpg",
+                "assets/rituo-en4.jpg",
+                "assets/rituo-en5.jpg"
+            ],
+            fr: [
+                "assets/rituo-fr1.jpg",
+                "assets/rituo-fr2.jpg",
+                "assets/rituo-fr3.jpg",
+                "assets/rituo-fr4.jpg",
+                "assets/rituo-fr5.jpg"
+            ]
+        }
     },
     {
         id: "mealwise",
@@ -573,11 +582,22 @@ const apps = [
             fr: ["Grilles FR classiques", "Hors ligne", "Mode sombre", "Statistiques"]
         },
         tech: ["UIKit", "CoreData", "StoreKit"],
-        screenshots: [
-            "assets/crosswordfr1.png",
-            "assets/crosswordfr2.png",
-            "assets/crosswordfr3.png"
-        ]
+        screenshots: {
+            en: [
+                "assets/motscroises-en1.jpg",
+                "assets/motscroises-en2.jpg",
+                "assets/motscroises-en3.jpg",
+                "assets/motscroises-en4.jpg",
+                "assets/motscroises-en5.jpg"
+            ],
+            fr: [
+                "assets/motscroises-fr1.jpg",
+                "assets/motscroises-fr2.jpg",
+                "assets/motscroises-fr3.jpg",
+                "assets/motscroises-fr4.jpg",
+                "assets/motscroises-fr5.jpg"
+            ]
+        }
     },
     {
         id: "brainquiz",
