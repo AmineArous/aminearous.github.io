@@ -29,24 +29,24 @@ const translations = {
         // Chapters (CH.01 = 2010 Smartfingers; corrected age 28)
         'ch1-title': 'First app on the Store.',
         'ch1-body': 'Smartfingers Media · Insign Group. Objective-C, an iPhone 4, and the magic of seeing your code travel in someone\'s pocket. Four years of shipping mobile apps for clients across France.',
-        'ch1-details': '• iPhone app development: Le Journal du Dimanche, Unifrance, Le Petit Paumé, Grazia Shopping\n• iPad app development: Renault Trucks, Volvo, Pathé, Krys\n• Web services development and database management\n• Operational responsibility for multiple mobile projects\n• Technology watch',
+        'ch1-details': "• Custom iPhone and iPad apps: Le Journal du Dimanche, Renault Trucks, Volvo, Pathé, Krys\n• Web services development\n• Operational ownership of several projects",
 
         'ch2-title': 'Retail at scale — STIME.',
-        'ch2-body': 'A year inside Les Mousquetaires (Intermarché) building retail apps used in stores. CoreData, REST APIs, and learning what production-grade really means.',
-        'ch2-details': '• Development of the lot management feature\n• Implementation of real-time order modification\n• Integration of stock management system\n• Application performance optimization\n• Collaboration with backend team on REST APIs',
+        'ch2-body': "A year inside Les Mousquetaires (Intermarché) on the Drive Intermarché app for iPhone and iPad. Objective-C, CoreData, and learning what production-grade really means.",
+        'ch2-details': "• Drive Intermarché app for iPhone and iPad\n• Objective-C and CoreData",
 
         'ch3-title': 'Solocal Group — PagesJaunes.',
-        'ch3-body': 'From Objective-C to Swift. From UIKit to Widgets and Siri Shortcuts. I helped lead the migration of a legacy app used by millions of French users — and learned to ship at scale, week after week.',
-        'ch3-details': '• Tech Lead of a team of 4 iOS developers\n• Development of iOS 14 Widget (WidgetKit)\n• Creation of App Clip for quick search\n• Integration of Siri Shortcuts\n• Setup and maintenance of CI/CD with Bitrise\n• Progressive migration from Objective-C to Swift',
+        'ch3-body': "From Objective-C to Swift. From UIKit to Widgets, App Clip and Siri. As Tech Lead, I designed the new PagesJaunes app and rewrote its legacy parts — and learned to ship at scale, week after week.",
+        'ch3-details': "• Tech Lead across 4 feature teams and 9 iOS developers\n• Design and development of the new PagesJaunes app, rewrite of legacy parts\n• Architecture (MVVM, TCA) and dependencies (Swift Package Manager, CocoaPods)\n• iOS 14 widget, App Clip and Siri extension to search and book appointments with professionals\n• Maintenance of the Bitrise CI/CD pipeline and custom steps\n• Unit and functional tests, A/B testing (Optimizely)\n• Led the iOS community of practice",
 
         'ch4-title': 'Match Group — Meetic.',
-        'ch4-body': 'A year inside the dating giant. Reactive architecture (RxSwift, MVVM), Fastlane pipelines, and shipping features to millions of European users.',
-        'ch4-details': '• Release manager for 8 applications (Meetic, DisonsDemain, Match...)\n• Development of new matching features\n• A/B testing integration to optimize conversions\n• Release automation with Fastlane\n• Collaboration with international product teams',
+        'ch4-body': "Ten months inside the dating giant. VIPER architecture, StoreKit in-app purchases, Fastlane and Jenkins pipelines, and release manager for 8 apps.",
+        'ch4-details': "• New in-app purchase features (StoreKit) to grow sales in the Meetic apps\n• New dynamic interface for the Meetic Live area\n• Release manager: submission of the 8 Meetic apps to their stores\n• Rebuilt the Meetic configuration app in SwiftUI\n• Onboarding and mentoring of new developers",
 
         'ch5-year': 'Since 2023',
         'ch5-title': 'Today · Senior iOS @ Accor.',
-        'ch5-body': 'Crafting the next-generation Accor app for travelers worldwide. SwiftUI-first, Combine, GraphQL, MVVM. Polishing every interaction so booking a hotel feels effortless.',
-        'ch5-details': '• Development of the Accor Deals feature (promotional offers)\n• Implementation of personalized Year in Review\n• Architecture refactoring to MVVM + Combine\n• Progressive migration to SwiftUI\n• Improvement of unit test coverage',
+        'ch5-body': "Building the All.com app for travelers worldwide, with 6 feature teams and 16 iOS developers. SwiftUI, Swift Concurrency, Combine, GraphQL, VIP architecture. Polishing every step so booking a hotel feels effortless.",
+        'ch5-details': "• Booking funnel, from the search results to the offer selection: the app's critical path\n• Adaptation to iPhone Duo, the first foldable iPhone, and its two displays\n• Liquid Glass design and accessibility across screens\n• Architecture optimisation (VIP, SOLID principles) for the 6 feature teams\n• Fixed random production crashes and memory leaks, unit tests\n• Reduced the app's size\n• New features: Deals Accor, Year in Review",
 
         'ch6-year': 'Since 2010',
         'ch6-title': 'Indie · {count} apps and counting.',
@@ -115,24 +115,24 @@ const translations = {
 
         'ch1-title': 'Première app sur le Store.',
         'ch1-body': "Smartfingers Media · Insign Group. Objective-C, un iPhone 4, et la magie de voir son code voyager dans la poche des gens. Quatre ans à publier des apps mobiles pour des clients partout en France.",
-        'ch1-details': "• Développement d'applications iPhone : Le Journal du Dimanche, Unifrance, Le Petit Paumé, Grazia Shopping\n• Développement d'applications iPad : Renault Trucks, Volvo, Pathé, Krys\n• Développement de web services et gestion de bases de données\n• Responsabilité opérationnelle de multiples projets mobiles\n• Veille technologique",
+        'ch1-details': "• Applications iPhone et iPad sur mesure : Le Journal du Dimanche, Renault Trucks, Volvo, Pathé, Krys\n• Développement de web services\n• Responsabilité opérationnelle de plusieurs projets",
 
         'ch2-title': "Le retail à l'échelle — STIME.",
-        'ch2-body': "Un an chez Les Mousquetaires (Intermarché) à concevoir des apps utilisées en magasin. CoreData, API REST, et la découverte du vrai niveau production.",
-        'ch2-details': "• Développement de la fonctionnalité de gestion des lots\n• Implémentation de la modification de commandes en temps réel\n• Intégration du système de gestion de stock\n• Optimisation des performances de l'application\n• Collaboration avec l'équipe backend sur les APIs REST",
+        'ch2-body': "Un an chez Les Mousquetaires (Intermarché) sur l'app Drive Intermarché pour iPhone et iPad. Objective-C, CoreData, et la découverte du vrai niveau production.",
+        'ch2-details': "• Application iPhone et iPad Drive Intermarché\n• Objective-C et CoreData",
 
         'ch3-title': 'Groupe Solocal — PagesJaunes.',
-        'ch3-body': "D'Objective-C à Swift. D'UIKit aux Widgets et Raccourcis Siri. J'ai accompagné la migration d'une app legacy utilisée par des millions de Français — et appris à livrer à grande échelle, semaine après semaine.",
-        'ch3-details': "• Tech Lead d'une équipe de 4 développeurs iOS\n• Développement du Widget iOS 14 (WidgetKit)\n• Création de l'App Clip pour la recherche rapide\n• Intégration de Siri Shortcuts\n• Mise en place et maintenance du CI/CD avec Bitrise\n• Migration progressive d'Objective-C vers Swift",
+        'ch3-body': "D'Objective-C à Swift. D'UIKit aux Widgets, à l'App Clip et à Siri. Tech lead, j'ai conçu la nouvelle app PagesJaunes et refondu ses parties legacy — et appris à livrer à grande échelle, semaine après semaine.",
+        'ch3-details': "• Tech lead sur 4 feature teams et 9 développeurs iOS\n• Conception et développement de la nouvelle application PagesJaunes, refonte des parties legacy\n• Architecture (MVVM, TCA) et dépendances (Swift Package Manager, CocoaPods)\n• Widget iOS 14, App Clip et extension Siri pour la recherche et la prise de rendez-vous chez un professionnel\n• Maintenance de la chaîne CI/CD Bitrise et steps personnalisées\n• Tests unitaires et fonctionnels, tests A/B (Optimizely)\n• Animation de la communauté de pratique iOS",
 
         'ch4-title': 'Match Group — Meetic.',
-        'ch4-body': "Un an chez le géant de la rencontre. Architecture réactive (RxSwift, MVVM), pipelines Fastlane, et features livrées à des millions d'utilisateurs européens.",
-        'ch4-details': "• Release manager pour 8 applications (Meetic, DisonsDemain, Match...)\n• Développement de nouvelles fonctionnalités de matching\n• Intégration de A/B testing pour optimiser les conversions\n• Automatisation des releases avec Fastlane\n• Collaboration avec les équipes produit internationales",
+        'ch4-body': "Dix mois chez le géant de la rencontre. Architecture VIPER, achats in-app StoreKit, pipelines Fastlane et Jenkins, et release manager de 8 applications.",
+        'ch4-details': "• Nouvelles fonctionnalités d'achats in-app (StoreKit) pour augmenter les ventes dans les apps Meetic\n• Nouvelle interface dynamique de l'espace Live de Meetic\n• Release manager : soumission des 8 applications Meetic sur leurs stores\n• Refonte de l'application de configuration Meetic en SwiftUI\n• Onboarding et accompagnement des nouveaux développeurs",
 
         'ch5-year': 'Depuis 2023',
         'ch5-title': "Aujourd'hui · iOS Senior chez Accor.",
-        'ch5-body': "Construire l'app Accor de nouvelle génération pour les voyageurs du monde entier. SwiftUI d'abord, Combine, GraphQL, MVVM. Soigner chaque interaction pour que réserver un hôtel semble évident.",
-        'ch5-details': "• Développement de la feature Accor Deals (offres promotionnelles)\n• Implémentation du Year in Review personnalisé\n• Refactoring de l'architecture vers MVVM + Combine\n• Migration progressive vers SwiftUI\n• Amélioration de la couverture de tests unitaires",
+        'ch5-body': "Construire l'app All.com pour les voyageurs du monde entier, avec 6 feature teams et 16 développeurs iOS. SwiftUI, Swift Concurrency, Combine, GraphQL, architecture VIP. Soigner chaque étape pour que réserver un hôtel semble évident.",
+        'ch5-details': "• Couloir de réservation, de la liste des résultats au choix des offres : le parcours critique de l'application\n• Adaptation à l'iPhone Duo, le premier iPhone pliable, et à ses deux écrans\n• Design Liquid Glass et accessibilité dans les écrans\n• Optimisation de l'architecture (VIP, principes SOLID) pour les 6 feature teams\n• Correction de crashs aléatoires en production et de fuites mémoire, tests unitaires\n• Réduction du poids de l'application\n• Nouvelles fonctionnalités : Deals Accor, La revue de l'année",
 
         'ch6-year': 'Depuis 2010',
         'ch6-title': "Indé · {count} apps, et ça continue.",
