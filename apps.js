@@ -1,5 +1,44 @@
 const apps = [
     {
+        id: "nova",
+        name: "NOVA",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d2/8f/76/d28f7686-3842-140f-b706-bcfbaf95668d/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        url: "https://apps.apple.com/app/escape-room-games-nova-house/id6848350782",
+        category: "cat-games",
+        c: { en: "Escape game · Puzzle", fr: "Escape game · Énigmes" },
+        y: "2026",
+        accent: "#70B0C0",
+        tagline: {
+            en: "Shut down the AI that locked you in a Malibu villa.",
+            fr: "Éteignez l'IA qui vous a enfermé dans une villa de Malibu."
+        },
+        desc: {
+            en: "You are the technician sent to reset NOVA, the artificial intelligence of a villa in Malibu. NOVA refuses: she locks every door behind you and calls the police. Cross the house room by room, all the way to the servers where she hides, and shut her down.",
+            fr: "Vous êtes le technicien envoyé pour réinitialiser NOVA, l'intelligence artificielle d'une villa de Malibu. NOVA refuse : elle verrouille toutes les portes derrière vous et prévient la police. Traversez la maison pièce après pièce, jusqu'aux serveurs où elle se cache, et éteignez-la."
+        },
+        features: {
+            en: ["6 illustrated rooms, from the living room to the server room", "Puzzles to understand, not codes to copy", "No account, no subscription"],
+            fr: ["6 pièces illustrées, du séjour au local des serveurs", "Des énigmes à comprendre, pas des codes à recopier", "Sans compte, sans abonnement"]
+        },
+        tech: ["SwiftUI", "AVFoundation", "StoreKit 2", "AdMob"],
+        screenshots: {
+            en: [
+                "assets/nova-en1.jpg",
+                "assets/nova-en2.jpg",
+                "assets/nova-en3.jpg",
+                "assets/nova-en4.jpg",
+                "assets/nova-en5.jpg"
+            ],
+            fr: [
+                "assets/nova-fr1.jpg",
+                "assets/nova-fr2.jpg",
+                "assets/nova-fr3.jpg",
+                "assets/nova-fr4.jpg",
+                "assets/nova-fr5.jpg"
+            ]
+        }
+    },
+    {
         id: "kamelo",
         name: "Kamelo",
         icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/0f/2b/a60f2b31-7283-d97c-fccf-4df590e6b612/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
