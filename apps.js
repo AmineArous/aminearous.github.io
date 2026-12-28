@@ -1,8 +1,47 @@
 const apps = [
     {
+        id: "monalisa",
+        name: "Mona Lisa",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7a/cb/bd/7acbbd51-328b-1263-4a0d-e8134d61adb8/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
+        url: "https://apps.apple.com/app/escape-room-mona-lisa-heist/id6852072687",
+        category: "cat-games",
+        c: { en: "Escape game · Puzzle", fr: "Escape game · Énigmes" },
+        y: "2026",
+        accent: "#E0B040",
+        tagline: {
+            en: "Steal the Mona Lisa in a single night.",
+            fr: "Volez la Joconde en une seule nuit."
+        },
+        desc: {
+            en: "In the morning, you walk into the Louvre as a tourist. In the evening, you hide inside. That leaves you one night to cut the alarms, slip between the lasers, sneak behind the guards' backs, take down the most famous painting in the world and leave a copy in its place.",
+            fr: "Le matin, vous entrez au Louvre en touriste. Le soir, vous vous y cachez. Il vous reste une nuit pour couper les alarmes, passer entre les lasers, vous glisser dans le dos des gardiens, décrocher le tableau le plus célèbre du monde et laisser une copie à sa place."
+        },
+        features: {
+            en: ["8 scenes, from the Pyramid to the banks of the Seine", "Puzzles that are always different: codes, mirrors, locks, mechanisms", "Hints that follow what you've already found"],
+            fr: ["8 scènes, de la Pyramide aux quais de Seine", "Des énigmes toujours différentes : codes, miroirs, serrures, mécanismes", "Des indices qui tiennent compte de ce que vous avez déjà trouvé"]
+        },
+        tech: ["SwiftUI", "AVFoundation", "StoreKit 2", "AdMob"],
+        screenshots: {
+            en: [
+                "assets/monalisa-en1.jpg",
+                "assets/monalisa-en2.jpg",
+                "assets/monalisa-en3.jpg",
+                "assets/monalisa-en4.jpg",
+                "assets/monalisa-en5.jpg"
+            ],
+            fr: [
+                "assets/monalisa-fr1.jpg",
+                "assets/monalisa-fr2.jpg",
+                "assets/monalisa-fr3.jpg",
+                "assets/monalisa-fr4.jpg",
+                "assets/monalisa-fr5.jpg"
+            ]
+        }
+    },
+    {
         id: "nova",
         name: "NOVA",
-        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d2/8f/76/d28f7686-3842-140f-b706-bcfbaf95668d/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/79/b2/be79b267-8f1c-6882-f853-cd6d50ccd525/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
         url: "https://apps.apple.com/app/escape-room-games-nova-house/id6848350782",
         category: "cat-games",
         c: { en: "Escape game · Puzzle", fr: "Escape game · Énigmes" },
@@ -158,7 +197,7 @@ const apps = [
     {
         id: "alcatraz",
         name: "Alcatraz",
-        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d9/a5/84/d9a58472-105f-6dfb-92b4-28f93a8a129b/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1f/dc/f3/1fdcf39e-d0d3-efd4-58f8-fbc86b491075/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
         url: "https://apps.apple.com/app/escape-room-alcatraz/id6827712466",
         category: "cat-games",
         c: { en: "Escape game · Puzzle", fr: "Escape game · Énigmes" },
