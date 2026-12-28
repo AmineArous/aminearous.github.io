@@ -251,8 +251,8 @@ const apps = [
             fr: "Vous êtes journaliste d'investigation, vous avez réuni les preuves contre Victor Lenoir, et il vous attendait. De Paris à l'Adriatique, chacun de ses refuges est un piège : sortez de chacun, suivez sa trace et faites-le arrêter avant qu'il disparaisse."
         },
         features: {
-            en: ["4 scenes styled like 1930s film posters", "Puzzles hidden in every object", "One hint at a time", "No account, no ads"],
-            fr: ["4 scènes façon affiches de cinéma des années 30", "Des énigmes dans chaque objet", "Un indice à la fois", "Sans compte ni publicité"]
+            en: ["6 scenes styled like 1930s film posters", "Puzzles hidden in every object", "One hint at a time", "No account, no ads"],
+            fr: ["6 scènes façon affiches de cinéma des années 30", "Des énigmes dans chaque objet", "Un indice à la fois", "Sans compte ni publicité"]
         },
         tech: ["SwiftUI", "Canvas", "AVFoundation", "StoreKit 2"],
         screenshots: {
