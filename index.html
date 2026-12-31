@@ -88,250 +88,367 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500&family=League+Gothic&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1113; --white: #fff; --text: #8f9497; --dim: #7f8487; --off: #3a4044; --line: #2b3033;
+  --pad: 10vw; --c2: 38.6vw; --c3: 67.1vw;
+  --cond: 'League Gothic', 'Arial Narrow', sans-serif; --serif: 'Playfair Display', Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { font: 400 16px/1.6 'Karla', system-ui, sans-serif; color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 6px; }
+h1, h2, h3 { font: 400 1em/.94 var(--cond); text-transform: uppercase; color: var(--white); }
+h2 { font-size: clamp(54px, 8.4vw, 170px); line-height: 1.02; text-wrap: balance; }
+.serif { font-family: var(--serif); color: #e9eaea; }
+.side { position: absolute; left: var(--pad); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; line-height: 1.5; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); white-space: pre; }
+section { position: relative; }
 
-    <link rel="stylesheet" href="styles.css">
+/* ---------- Haut de page ---------- */
+nav { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: flex-end; gap: 34px; padding: 30px var(--pad); font-size: 14px; }
+nav a, nav button { transition: color .25s; } nav a:hover, nav button:hover { color: #fff; }
+.hero { min-height: max(100svh, 620px); padding: max(120px, 15svh) var(--pad) 90px var(--c2); }
+.brand { position: absolute; left: var(--pad); font: 400 34px/1 var(--cond); text-transform: uppercase; color: #fff; letter-spacing: .02em; }
+.hero h1 { font-size: min(12.1vw, 25svh); }
+.hero h1 > span { display: block; overflow: hidden; padding-top: .14em; margin-top: -.1em; }
+.hero h1 > span:first-child { color: #63686b; }
+.hero h1 > span > span { display: block; transform: translateY(105%); transition: transform 1.2s var(--ease) .1s; }
+.hero h1 > span + span > span { transition-delay: .28s; }
+.dash { width: 5.7vw; min-width: 56px; height: 3px; background: #fff; margin: clamp(28px, 5svh, 56px) 0; transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) .7s; }
+.hero p { font-size: clamp(19px, 1.75vw, 30px); line-height: 1.6; max-width: 26em; opacity: 0; transform: translateY(40px); transition: opacity 1s .85s, transform 1.1s var(--ease) .85s; }
+.hero .side { opacity: 0; transition: opacity 1.2s 1.2s; }
+.hero .s1 { top: 30svh; } .hero .s2 { bottom: 90px; }
+.ready .hero h1 > span > span, .ready .dash, .ready .hero p { transform: none; opacity: 1; }
+.ready .hero .side { opacity: 1; }
+
+/* ---------- Filet et titre de section ---------- */
+.rule { display: flex; align-items: center; gap: 18px; margin: 0 var(--pad); font-family: var(--serif); font-size: 14px; color: var(--dim); }
+.rule i { flex: 1; height: 1px; background: var(--line); transform-origin: left; }
+.title { padding: clamp(70px, 9vw, 150px) var(--pad) 0 var(--c2); }
+.title .w { color: var(--off); }
+
+/* ---------- Chiffres ---------- */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 5.7vw; padding: 60px var(--pad) clamp(120px, 15vw, 240px); }
+.star { width: 66px; height: 66px; position: relative; display: grid; place-items: center; margin-bottom: 24px; font: 400 13px/1.05 var(--serif); color: #fff; }
+.star i { position: absolute; inset: 10px; border: 1px solid #6d7275; }
+.facts h3 { font-size: clamp(28px, 2.5vw, 44px); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.facts p { max-width: 300px; }
+
+/* ---------- Parcours : l'année géante défile verticalement ---------- */
+.years { height: calc(100svh + 4 * 80svh); }
+.stick { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stick > .side { top: 17svh; }
+.year { --f: min(51vw, 92svh); position: absolute; left: 15.8vw; top: 18svh; }
+.axis { position: relative; height: 1px; margin-bottom: 34px; background: repeating-linear-gradient(90deg, #6d7275 0 4px, transparent 4px 8px); }
+.axis b { position: absolute; inset: 0; background: #fff; transform-origin: left; }
+.axis button { position: absolute; top: -46px; width: 60px; height: 58px; margin-left: -30px; font: 400 14px/1 var(--serif); color: var(--dim); padding-bottom: 30px; transition: color .3s; }
+.axis button::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #6d7275; transition: background .3s; }
+.axis button.past::after { background: #fff; } .axis button.now { color: #fff; }
+.ring { position: absolute; left: 0; top: -10px; width: 21px; height: 21px; margin-left: -10.5px; border: 3px solid #fff; border-radius: 50%; background: var(--bg); pointer-events: none; }
+.reel { display: flex; font: 400 var(--f)/.8 var(--cond); color: #fff; height: .76em; overflow: hidden; -webkit-mask: linear-gradient(#000 30%, transparent 98%); mask: linear-gradient(#000 30%, transparent 98%); }
+.reel div { width: .4em; text-align: center; will-change: transform; }
+.reel span { display: block; height: 1em; line-height: .81; }
+.chap { position: absolute; left: var(--c3); right: var(--pad); top: calc(18svh - 12px); will-change: transform; }
+.chap .serif { font-size: 15px; margin-bottom: 26px; display: flex; justify-content: space-between; align-items: flex-start; }
+.chap .logo { width: 72px; height: 72px; padding: 6px; border-radius: 16px; background: #fff; object-fit: contain; }
+.chap h3 { font-size: clamp(38px, 3.9vw, 72px); margin-bottom: 14px; }
+.chap .when { font-family: var(--serif); font-size: 15px; color: var(--text); margin-bottom: 26px; }
+.chap li { list-style: none; border-top: 1px solid var(--line); padding: 11px 0; font-size: 14px; line-height: 1.45; }
+.chap ul { margin-top: 24px; }
+@media (max-height: 820px) { .chap ul { display: none; } }
+
+/* ---------- Apps : la fiche à gauche, les iPhone au centre, la liste à droite ---------- */
+.apps { padding-top: 40px; }
+.index { height: calc(100svh + var(--n) * 28svh); }
+.view { position: sticky; top: 0; height: 100svh; overflow: hidden; --h: min(80svh, 54vw); }
+.info { position: absolute; left: var(--pad); width: 22vw; top: 50%; transform: translateY(-50%); }
+.info .no { font-size: 14px; color: var(--dim); display: block; margin-bottom: 26px; }
+.info img { width: 68px; height: 68px; border-radius: 16px; margin-bottom: 24px; }
+.info h3 { font-size: clamp(46px, 5vw, 96px); margin-bottom: 20px; overflow-wrap: break-word; }
+.info h3.long { font-size: clamp(38px, 3.7vw, 70px); }
+.info h3.ar { font: 700 clamp(26px, 2.4vw, 44px)/1.35 system-ui, sans-serif; text-align: left; }
+.info .tag { font-size: clamp(17px, 1.3vw, 23px); line-height: 1.5; }
+.info small { display: block; margin-top: 14px; font-size: 14px; }
+.info a { display: inline-block; margin-top: 30px; padding-bottom: 6px; border-bottom: 1px solid #6d7275; font-size: 15px; color: #fff; transition: border-color .3s; } .info a:hover { border-color: #fff; }
+
+.phones { position: absolute; left: 35.5vw; width: 33vw; top: 0; bottom: 0; }
+.set { position: absolute; inset: 0; visibility: hidden; transition: visibility 0s .6s; }
+.set.on { visibility: visible; transition: none; z-index: 2; }
+.ph { position: absolute; padding: calc(var(--w) * .034); border-radius: calc(var(--w) * .175); background: #040506; box-shadow: inset 0 0 0 1.5px #74797c, inset 0 0 0 calc(var(--w) * .012) #24282a, 0 30px 70px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(26svh); transition: transform .45s ease-in, opacity .35s; }
+.set.past .ph { transform: translateY(-26svh); }
+.set.on .ph { opacity: 1; transform: none; transition: transform .9s var(--ease) var(--d, 0s), opacity .5s var(--d, 0s); }
+.ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .143); background: #15191b; }
+.ph::after { content: ''; position: absolute; background: #000; border-radius: 99px; }
+/* Portrait : un iPhone devant, un derrière, qui se fondent dans le noir en bas */
+.tall { -webkit-mask: linear-gradient(#000 74%, transparent 91%); mask: linear-gradient(#000 74%, transparent 91%); }
+.tall .ph { --w: calc(var(--h) * .478); width: var(--w); height: var(--h); left: 0; top: calc(50% - var(--h) * .5); z-index: 2; }
+.tall .ph + .ph { --w: calc(var(--h) * .4); height: calc(var(--h) * .837); left: auto; right: 0; top: calc(50% - var(--h) * .36); z-index: 1; --d: .09s; }
+.tall .ph::after { width: 29%; height: 4%; left: 35.5%; top: 2.9%; }
+.tall .ph + .ph::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(14, 17, 19, .38); z-index: 1; }
+/* Paysage : trois iPhone couchés, en quinconce */
+.wide .ph { --w: calc(var(--l) * .478); --l: min(29vw, 54svh); width: var(--l); height: var(--w); left: 0; top: calc(50% - var(--w) * 1.62); }
+.wide .ph:nth-child(2) { left: auto; right: 0; top: calc(50% - var(--w) * .5); --d: .08s; }
+.wide .ph:nth-child(3) { top: calc(50% + var(--w) * .62); --d: .16s; }
+.wide .ph::after { height: 29%; width: 4%; top: 35.5%; left: 2.9%; }
+
+.names { position: absolute; left: 74vw; right: 3vw; top: 0; bottom: 0; overflow: hidden; -webkit-mask: linear-gradient(transparent 12%, #000 42%, #000 58%, transparent 88%); mask: linear-gradient(transparent 12%, #000 42%, #000 58%, transparent 88%); --row: clamp(38px, 5.2svh, 54px); }
+.names div { position: absolute; left: 0; right: 0; top: calc(50% - var(--row) / 2); will-change: transform; }
+.names button { display: flex; align-items: center; width: 100%; height: var(--row); font: 400 clamp(21px, 1.75vw, 32px)/1 var(--cond); text-transform: uppercase; letter-spacing: .01em; color: #5b6165; transition: color .3s; text-align: left; }
+.names button::before { content: ''; flex: none; width: 0; height: 2px; background: #fff; transition: width .4s var(--ease), margin .4s var(--ease); }
+.names button.on { color: #fff; } .names button.on::before { width: 22px; margin-right: 12px; }
+.names button:hover { color: #fff; }
+.names span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.names .ar { font: 700 clamp(14px, 1.05vw, 19px)/1 system-ui, sans-serif; }
+
+/* ---------- Contact ---------- */
+.end { padding-top: clamp(60px, 8vw, 140px); overflow: hidden; }
+.end .title { padding-bottom: clamp(100px, 13vw, 220px); }
+.mail { display: inline-block; margin-top: clamp(34px, 4vw, 64px); font-size: clamp(20px, 2.3vw, 38px); position: relative; padding-bottom: 8px; }
+.mail::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: #fff; transform-origin: right; transition: transform .6s var(--ease); }
+.mail:hover::after { transform: scaleX(0); }
+.social { display: flex; gap: 32px; margin-top: 34px; font-size: 15px; } .social a { transition: color .25s; } .social a:hover { color: #fff; }
+.end .side { top: calc(clamp(60px, 8vw, 140px) + clamp(90px, 11vw, 180px)); }
+.name { margin: 0 var(--pad); }
+.name .axis { margin-bottom: 0; }
+.name .axis u { position: absolute; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: #fff; } .name .axis u:last-of-type { right: 0; }
+.letters { font: 400 20vw/.8 var(--cond); text-transform: uppercase; color: #fff; white-space: nowrap; display: inline-flex; height: .75em; overflow: hidden; margin-top: 26px; -webkit-mask: linear-gradient(#000 25%, transparent 97%); mask: linear-gradient(#000 25%, transparent 97%); }
+.letters span { display: block; line-height: .81; will-change: transform; }
+
+@media (max-width: 900px) {
+  :root { --pad: 24px; --c2: 62px; }
+  nav { gap: 22px; padding-block: 24px; justify-content: flex-end; } nav a { font-size: 13px; }
+  .brand { top: 20px !important; font-size: 24px; }
+  .hero { padding-top: 21svh; padding-bottom: 60px; } .hero h1 { font-size: min(19.5vw, 20svh); }
+  .hero .s1 { top: 21svh; } .hero .s2 { bottom: 60px; } .side { font-size: 9px; }
+  h2 { font-size: 17vw; }
+  .facts { grid-template-columns: 1fr; row-gap: 52px; padding-left: var(--c2); }
+  .stick > .side { display: none; }
+  .year { --f: min(100vw, 50svh); left: 0; right: 0; top: 92px; width: .8em; font-size: var(--f); margin: auto; }
+  .year .axis { font-size: 16px; margin-bottom: 26px; } .axis button { width: 48px; margin-left: -24px; font-size: 13px; }
+  .chap { left: var(--pad); top: calc(112px + min(100vw, 50svh) * .7); }
+  .chap .serif { margin-bottom: 4px; min-height: 46px; align-items: center; } .chap .logo { width: 46px; height: 46px; padding: 4px; border-radius: 11px; } .chap h3 { font-size: 40px; margin-bottom: 8px; } .chap .when { margin-bottom: 12px; } .chap p { line-height: 1.5; } .chap ul { display: none; }
+  .view { --h: min(54svh, 122vw); }
+  .phones { left: 0; right: 0; width: auto; height: 60svh; top: 22px; bottom: auto; }
+  .tall { left: calc(50% - var(--h) * .37); right: calc(50% - var(--h) * .37); }
+  .tall .ph { top: 4svh; } .tall .ph + .ph { top: 10svh; }
+  .tall { -webkit-mask-image: linear-gradient(#000 78%, transparent 97%); mask-image: linear-gradient(#000 78%, transparent 97%); }
+  .wide .ph { --l: min(74vw, 36svh); left: calc(50% - var(--l) * .56); top: calc(50% - var(--w) * 1.58); }
+  .wide .ph:nth-child(2) { right: calc(50% - var(--l) * .56); } .wide .ph:nth-child(3) { top: calc(50% + var(--w) * .58); }
+  .info { width: auto; right: var(--pad); top: calc(60svh + 34px); transform: none; padding-left: 74px; }
+  .info img { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 13px; }
+  .info .no { margin-bottom: 4px; } .info h3 { font-size: 44px; margin-bottom: 8px; } .info h3.long { font-size: 34px; } .info h3.ar { font-size: 22px; }
+  .info .tag { font-size: 16px; line-height: 1.4; } .info small { margin-top: 6px; } .info a { margin-top: 14px; }
+  .names { display: none; }
+  @media (max-height: 700px) { .info .tag { font-size: 15px; line-height: 1.35; } .info h3.ar { font-size: 19px; } .info small { margin-top: 3px; } .info a { margin-top: 8px; padding-bottom: 3px; } }
+  .social { gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
+<nav><a href="#story" data-t="nav-story">Story</a><a href="#work" data-t="nav-work">Work</a><a href="#contact" data-t="nav-contact">Contact</a><button id="lang" aria-label="Langue / Language"></button></nav>
 
-<nav class="top">
-    <span class="brand"><span class="dot"></span><span data-i18n="brand">Amine Arous</span></span>
-    <span class="div"></span>
-    <a class="link" href="#story" data-i18n="nav-story">Story</a>
-    <a class="link" href="#work" data-i18n="nav-work">Work</a>
-    <a class="link" href="#contact" data-i18n="nav-contact">Contact</a>
-    <span class="div"></span>
-    <button class="langbtn" id="lang-btn">EN</button>
-    <button class="iconbtn" id="theme-btn" aria-label="Toggle theme">
-        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-    </button>
-</nav>
-
-<aside class="progress" id="progress">
-    <a class="item active" href="#hero"><span class="dot"></span><span class="label" data-i18n="nav-intro">Intro</span></a>
-    <a class="item" href="#story"><span class="dot"></span><span class="label" data-i18n="nav-story">Story</span></a>
-    <a class="item" href="#feature"><span class="dot"></span><span class="label" data-i18n="nav-featured">Featured</span></a>
-    <a class="item" href="#work"><span class="dot"></span><span class="label" data-i18n="nav-work">Apps</span></a>
-    <a class="item" href="#contact"><span class="dot"></span><span class="label" data-i18n="nav-contact">Contact</span></a>
-</aside>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-    <div class="blob" style="width:420px;height:420px;background:var(--orange);top:-100px;right:-120px"></div>
-    <div class="blob" style="width:380px;height:380px;background:var(--purple);top:280px;left:-140px;animation-delay:-7s"></div>
-    <div class="blob" style="width:280px;height:280px;background:var(--teal);bottom:120px;right:80px;animation-delay:-3s;opacity:0.25"></div>
-
-    <div class="badge reveal"><span class="live"></span><span data-i18n="hero-badge">Available for freelance · May 2026</span></div>
-
-    <h1 id="hero-title">
-        <span class="word-reveal" style="transition-delay:0.1s"><span data-i18n="hero-l1">Quiet code.</span></span>
-        <br/>
-        <span class="word-reveal" style="transition-delay:0.25s"><em data-i18n="hero-l2">Loud impact.</em></span>
-    </h1>
-
-    <p class="sub reveal delay-3" data-i18n="hero-sub">I'm Amine Arous — a Paris-based iOS engineer with 15 years of shipping. From Accor to my own indie apps, I build products that feel right.</p>
-
-    <div class="scrolldown" data-i18n="scroll">SCROLL TO EXPLORE</div>
+<section class="hero" id="top">
+  <a class="brand" href="#top">Amine Arous</a>
+  <div class="side s1" data-t="m-role">Paris</div><div class="side s2" data-t="m-free"></div>
+  <h1><span><span data-t="m-l1">Senior iOS</span></span><span><span data-t="m-l2">engineer.</span></span></h1>
+  <div class="dash"></div>
+  <p class="serif" data-t="hero-sub">I'm Amine Arous — a Paris-based iOS engineer with 15 years of shipping. From Accor to my own indie apps, I build products that feel right.</p>
 </section>
 
-<!-- App detail modal -->
-<div class="modal-backdrop" id="app-modal-backdrop" aria-hidden="true"></div>
-<div class="modal" id="app-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <button class="modal-close" onclick="closeAppModal()" aria-label="Close">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <div class="modal-scroll"></div>
-</div>
-
-<!-- Screenshot lightbox -->
-<div class="shot-lightbox" id="shot-lightbox" aria-hidden="true">
-    <button class="shot-lightbox-close" onclick="closeShotLightbox()" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <img alt="" />
-</div>
-
-<!-- MARQUEES -->
-<div class="marquee icons first">
-    <div class="marquee-track" id="marquee-apps"></div>
-</div>
-
-<div class="marquee text last" aria-hidden="true">
-    <div class="marquee-track">
-        <span>Swift</span><span>SwiftUI</span><span>UIKit</span><span>Swift Concurrency</span><span>Combine</span><span>Apple Intelligence</span><span>Foundation Models</span><span>MLX</span><span>Core ML</span><span>Liquid Glass</span><span>WidgetKit</span><span>SiriKit</span><span>StoreKit</span><span>SwiftData</span><span>CloudKit</span><span>GraphQL</span><span>macOS</span><span>watchOS</span><span>Live Activities</span><span>Bitrise</span>
-        <span>Swift</span><span>SwiftUI</span><span>UIKit</span><span>Swift Concurrency</span><span>Combine</span><span>Apple Intelligence</span><span>Foundation Models</span><span>MLX</span><span>Core ML</span><span>Liquid Glass</span><span>WidgetKit</span><span>SiriKit</span><span>StoreKit</span><span>SwiftData</span><span>CloudKit</span><span>GraphQL</span><span>macOS</span><span>watchOS</span><span>Live Activities</span><span>Bitrise</span>
-    </div>
-</div>
-
-<!-- STATS -->
-<section class="stats" id="stats">
-    <div class="cell reveal"><div class="num"><span class="accent">15</span></div><div class="label" data-i18n="stat-1">Years shipping</div></div>
-    <div class="cell reveal delay-1"><div class="num" id="stat-num-2">24</div><div class="label" data-i18n="stat-2">Apps on the Store</div></div>
-    <div class="cell reveal delay-2"><div class="num">6</div><div class="label" data-i18n="stat-3">Companies trusted</div></div>
-    <div class="cell reveal delay-3"><div class="num">∞</div><div class="label" data-i18n="stat-4">Lines of Swift</div></div>
+<section>
+  <div class="rule"><i></i><span data-t="m-facts">In numbers</span></div>
+  <div class="facts" id="facts"></div>
 </section>
 
-<!-- CHAPTERS / STORY -->
-<section class="chapters" id="story">
-    <div class="reveal">
-        <div class="chapters-eyebrow" data-i18n="story-eyebrow">The story so far</div>
-        <h2 class="serif"><span data-i18n="story-title">Fifteen years of</span> <em data-i18n="story-title-em">shaping for mobile.</em></h2>
-    </div>
-
-    <div class="chapter" data-ch="1">
-        <div class="ch reveal"><div class="ch-num">CH.01</div><div class="ch-year">2010</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch1-title">First app on the Store.</h3>
-            <p class="body" data-i18n="ch1-body">Smartfingers Media · Insign Group. Objective-C, an iPhone 4, and the magic of seeing your code travel in someone's pocket. Four years of shipping mobile apps for clients across France.</p>
-            <div class="meta">
-                <span class="tag">Objective-C</span><span class="tag">iOS</span><span class="tag">SQLite</span><span class="tag">Android</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
-
-    <div class="chapter" data-ch="2">
-        <div class="ch reveal"><div class="ch-num">CH.02</div><div class="ch-year">2014</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch2-title">Retail at scale — STIME.</h3>
-            <p class="body" data-i18n="ch2-body">A year inside Les Mousquetaires (Intermarché) on the Drive Intermarché app for iPhone and iPad. Objective-C, CoreData, and learning what production-grade really means.</p>
-            <div class="meta">
-                <span class="tag">Objective-C</span><span class="tag">UIKit</span><span class="tag">CoreData</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
-
-    <div class="chapter" data-ch="3">
-        <div class="ch reveal"><div class="ch-num">CH.03</div><div class="ch-year">2015 — 2022</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch3-title">Solocal Group — PagesJaunes.</h3>
-            <p class="body" data-i18n="ch3-body">From Objective-C to Swift. From UIKit to Widgets, App Clip and Siri. As Tech Lead, I designed the new PagesJaunes app and rewrote its legacy parts — and learned to ship at scale, week after week.</p>
-            <div class="meta">
-                <span class="tag">Swift</span><span class="tag">Objective-C</span><span class="tag">UIKit</span><span class="tag">WidgetKit</span><span class="tag">SiriKit</span><span class="tag">Bitrise</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
-
-    <div class="chapter" data-ch="4">
-        <div class="ch reveal"><div class="ch-num">CH.04</div><div class="ch-year">2022</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch4-title">Match Group — Meetic.</h3>
-            <p class="body" data-i18n="ch4-body">Ten months inside the dating giant. VIPER architecture, StoreKit in-app purchases, Fastlane and Jenkins pipelines, and release manager for 8 apps.</p>
-            <div class="meta">
-                <span class="tag">Swift</span><span class="tag">UIKit</span><span class="tag">RxSwift</span><span class="tag">MVVM</span><span class="tag">Fastlane</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
-
-    <div class="chapter" data-ch="5">
-        <div class="ch reveal"><div class="ch-num">CH.05</div><div class="ch-year" data-i18n="ch5-year">2023 — Now</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch5-title">Today · Senior iOS @ Accor.</h3>
-            <p class="body" data-i18n="ch5-body">Building the All.com app for travelers worldwide, with 6 feature teams and 16 iOS developers. SwiftUI, Swift Concurrency, Combine, GraphQL, VIP architecture. Polishing every step so booking a hotel feels effortless.</p>
-            <div class="meta">
-                <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Combine</span><span class="tag">GraphQL</span><span class="tag">MVVM</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
-
-    <div class="chapter" data-ch="6">
-        <div class="ch reveal"><div class="ch-num">CH.06</div><div class="ch-year" data-i18n="ch6-year">Since 2010</div></div>
-        <div class="reveal delay-1">
-            <h3 data-i18n="ch6-title">Indie · 24 apps and counting.</h3>
-            <p class="body" data-i18n="ch6-body">After hours, I build my own apps. Games, productivity, AI experiments. It's where I stay sharp, take risks, and have fun. Every app on the App Store under my own name.</p>
-            <div class="meta">
-                <span class="tag">SwiftUI</span><span class="tag">StoreKit 2</span><span class="tag">WidgetKit</span><span class="tag">Foundation Models</span>
-            </div>
-            <div class="ch-details reveal delay-2"><div class="ch-details-inner"><ul></ul></div></div>
-        </div>
-    </div>
+<section id="story">
+  <div class="rule"><i></i><span data-t="nav-story">Story</span></div>
+  <div class="title"><h2 data-words="story-title story-title-em">Fifteen years of shaping for mobile.</h2></div>
+  <div class="years" id="years"><div class="stick">
+    <div class="side" data-t="story-eyebrow">The story so far</div>
+    <div class="year"><div class="axis" id="axis"></div><div class="reel" id="reel" aria-hidden="true"></div></div>
+    <div id="chaps"></div>
+  </div></div>
 </section>
 
-<!-- PINNED FEATURE -->
-<section class="pinned-feature" id="feature">
-    <div class="inner">
-        <!-- Filled from apps[0] by renderFeature() in renderer.js -->
-        <div class="reveal">
-            <div class="apps-eyebrow" data-i18n="feat-eyebrow">★ Latest release</div>
-            <div class="feat-head">
-                <img class="feat-icon" alt=""/>
-                <div>
-                    <h2 class="feat-name serif"></h2>
-                    <div class="feat-cat"></div>
-                </div>
-            </div>
-            <p class="feat-tagline"></p>
-            <p class="feat-desc"></p>
-            <div class="feat-actions">
-                <a class="feat-store" target="_blank" rel="noopener"><span data-i18n="feat-cta">View on App Store</span> ↗</a>
-                <a class="feat-more" href="#" data-i18n="feat-more">See details</a>
-            </div>
-        </div>
-        <div class="feat-shot-wrap reveal delay-2">
-            <img class="feat-shot" alt=""/>
-        </div>
-    </div>
-</section>
-
-<!-- APPS GRID -->
 <section class="apps" id="work">
-    <div class="apps-head reveal">
-        <div class="apps-eyebrow" data-i18n="work-eyebrow">My indie playground</div>
-        <h2 class="serif"><span data-i18n="work-title">24 apps,</span> <em data-i18n="work-title-em">shipped solo.</em></h2>
-    </div>
-    <div class="apps-grid" id="apps-grid">
-        <!-- populated by renderer.js -->
-    </div>
+  <div class="rule"><i></i><span data-t="nav-work">Work</span></div>
+  <div class="title"><h2 data-words="work-title work-title-em">24 apps, shipped solo.</h2></div>
+  <div class="index" id="index">
+    <div class="view"><div class="info" id="info"></div><div class="phones" id="phones"></div><div class="names" id="names"><div></div></div></div>
+  </div>
 </section>
 
-<!-- OUTRO -->
-<section class="outro" id="contact">
-    <div class="blob" style="width:600px;height:600px;background:var(--orange);left:50%;top:50%;transform:translate(-50%,-50%);opacity:0.25"></div>
-    <h2 class="reveal">
-        <span data-i18n="outro-l1">Got an iOS</span><br/>
-        <em data-i18n="outro-l2">project in mind?</em>
-    </h2>
-    <button class="email-btn reveal delay-1" id="email-btn" onclick="window.location.href='mailto:m.aminearous@gmail.com'">
-        <span>m.aminearous@gmail.com</span>
-        <span class="arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </span>
-    </button>
-    <div class="secondary reveal delay-2">
-        <span data-i18n="outro-or">or find me on</span>
-        <a href="https://www.linkedin.com/in/amine-arous-a6438971/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/AmineArous" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/AmineArous" target="_blank" rel="noopener">X / Twitter</a>
-    </div>
+<section class="end" id="contact">
+  <div class="rule"><i></i><span data-t="nav-contact">Contact</span></div>
+  <div class="side" data-t="m-free"></div>
+  <div class="title"><h2 data-words="outro-l1 outro-l2">Got an iOS project in mind?</h2>
+    <a class="mail serif" href="mailto:m.aminearous@gmail.com">m.aminearous@gmail.com</a>
+    <div class="social"><a href="https://www.linkedin.com/in/amine-arous-a6438971/">LinkedIn</a><a href="https://github.com/AmineArous">GitHub</a><a href="https://x.com/AmineArous">X / Twitter</a></div></div>
+  <div class="name" id="name" aria-hidden="true"><div class="axis"><b></b><u></u><u></u><div class="ring"></div></div><div class="letters" id="letters"></div></div>
 </section>
-
-<!-- FOOTER -->
-<footer>
-    <div class="left">
-        <span class="live-time"><span class="live-dot"></span><span id="paris-time">Paris</span></span>
-        <span>·</span>
-        <span data-i18n="foot-craft">Crafted with care &amp; coffee</span>
-    </div>
-    <div>© 2026 Amine Arous</div>
-    <div class="right">
-        <a href="mailto:m.aminearous@gmail.com" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-        <a href="https://x.com/AmineArous" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        <a href="https://www.linkedin.com/in/amine-arous-a6438971/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
-        <a href="https://github.com/AmineArous" target="_blank" rel="noopener" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
-    </div>
-</footer>
 
 <script src="apps.js"></script>
 <script src="i18n.js"></script>
-<script src="renderer.js"></script>
+<script>
+// Textes propres à cette page ; tout le reste vient de i18n.js et apps.js
+const EXTRA = {
+  fr: { 'm-l1': 'Ingénieur iOS', 'm-l2': 'senior.', 'm-role': 'Paris', 'm-facts': 'En chiffres', 'm-chap': 'Chapitre No.', 'm-app': 'App No.',
+        'm-f1': 'apps sur l’App Store', 'm-f1p': 'Publiées en solo, de l’idée à la mise en ligne.', 'm-f2': 'ans à publier', 'm-f2p': 'De l’iPhone 4 en Objective-C à SwiftUI.', 'm-f3': 'entreprises de confiance', 'm-f3p': 'Dont Accor, Meetic, PagesJaunes et Intermarché.' },
+  en: { 'm-l1': 'Senior iOS', 'm-l2': 'engineer.', 'm-role': 'Paris', 'm-facts': 'In numbers', 'm-chap': 'Chapter No.', 'm-app': 'App No.',
+        'm-f1': 'apps on the App Store', 'm-f1p': 'Shipped solo, from idea to release.', 'm-f2': 'years shipping', 'm-f2p': 'From the iPhone 4 in Objective-C to SwiftUI.', 'm-f3': 'companies trusted', 'm-f3p': 'Including Accor, Meetic, PagesJaunes and Intermarché.' }
+};
+const FACTS = [apps.length, 15, 6];
+const JOBS = [{ ch: 1, from: 2010 }, { ch: 2, from: 2014, logo: 'intermarche', who: 'Intermarché' }, { ch: 3, from: 2015, when: '2015 — 2022', logo: 'pagesjaunes', who: 'PagesJaunes' }, { ch: 4, from: 2022, logo: 'meetic', who: 'Meetic' }, { ch: 5, from: 2023, when: 'ch5-year', logo: 'accor', who: 'Accor' }];
+const LAST = JOBS.length - 1;
+// Écrans montrés dans les iPhone. 2 : assets/ecrans/<id>-<langue><n>.jpg ; 1 : assets/ecrans/<id><n>.jpg, les mêmes dans les deux langues ;
+// une liste : ces captures-là d'apps.js. Les jeux absents d'ici prennent leurs trois premières captures d'apps.js.
+const SCREENS = { nova: 2, alcatraz: 2, monalisa: 1, crazytrain: 1, kamelo: 2, puissance4: 2, glyphwork: 2, golazo: 2, playblox: 2, rituo: 2, mealwise: 2, tictactoe: 2, crossmix: 2, youclip: 1, crosswordplay: 1, motscroises: 1, ipuzzle: 1, crosswordar1: 1, crosswordar2: 1, '4bulls': [3, 0], warship: [1, 0], brainquiz: [1, 0] };
+const WIDE = ['monalisa', 'nova', 'blackdivision', 'alcatraz', 'doublelock', 'crazytrain'];
+const screensOf = a => {
+  const s = SCREENS[a.id], own = loc(a.screenshots), n = WIDE.includes(a.id) ? [0, 1, 2] : [0, 1];
+  return Array.isArray(s) ? s.map(k => own[k]) : s ? n.map(k => `assets/ecrans/${a.id}${s === 2 ? '-' + lang : ''}${k + 1}.jpg`) : n.map(k => own[k]);
+};
+const kind = a => /[\u0600-\u06ff]/.test(a.name) ? 'ar' : a.name.length > 12 ? 'long' : '';
+
+let lang = localStorage.getItem('preferred-lang') || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const loc = f => !f || Array.isArray(f) || typeof f === 'string' ? f : (f[lang] ?? f.en);
+const t = k => {
+  const d = new Date();
+  if (k === 'm-free') return t('hero-badge').replace(' · ', '\n');
+  return (EXTRA[lang][k] ?? translations[lang][k] ?? k).replace('{count}', apps.length).replace('{month}', translations[lang]['month-' + (d.getMonth() + 1)]).replace('{year}', d.getFullYear());
+};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = matchMedia('(max-width: 900px)');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out = p => 1 - (1 - p) ** 3;
+const soft = p => p * p * (3 - 2 * p);
+const docTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+
+/* ---------- Contenu ---------- */
+function render() {
+  document.documentElement.lang = lang;
+  $('#lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $$('[data-words]').forEach(h => h.innerHTML = h.dataset.words.split(' ').map(t).join(' ').split(/\s+(?![?!:])/).map(w => `<span class="w">${w}</span>`).join(' '));
+  $('#facts').innerHTML = FACTS.map((n, i) => `<div><div class="star"><i></i><i></i><i></i><span>No.<br>0${i + 1}</span></div><h3><span class="n">${n}</span> ${t(`m-f${i + 1}`)}</h3><p>${t(`m-f${i + 1}p`)}</p></div>`).join('');
+  $('#axis').innerHTML = '<b></b>' + JOBS.map((j, i) => `<button style="left:${i / LAST * 100}%">${j.from}</button>`).join('') + '<div class="ring"></div>';
+  $$('#axis button').forEach((b, i) => b.onclick = () => { const s = $('#years'); scrollTo({ top: docTop(s) + (s.offsetHeight - innerHeight) * Math.max(0, i - .2) / LAST }); });
+  $('#reel').innerHTML = [0, 1].map(() => `<div>${Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join('')}</div>`).join('');
+  $('#chaps').innerHTML = JOBS.map((j, i) => `<article class="chap"><div class="serif">${t('m-chap')} ${i + 1}${j.logo ? `<img class="logo" src="assets/logos/${j.logo}.png" alt="${j.who}">` : ''}</div><h3>${t(`ch${j.ch}-title`)}</h3><div class="when">${j.when ? t(j.when) : j.from}</div><p>${t(`ch${j.ch}-body`)}</p>
+    <ul>${t(`ch${j.ch}-details`).split('\n').slice(0, 3).map(s => `<li>${s.replace(/^•\s*/, '')}</li>`).join('')}</ul></article>`).join('');
+  $('#index').style.setProperty('--n', apps.length);
+  $('#names div').innerHTML = apps.map(a => `<button class="${kind(a)}"><span dir="auto">${a.name}</span></button>`).join('');
+  $$('#names button').forEach((b, i) => b.onclick = () => { const s = $('#index'); scrollTo({ top: docTop(s) + (s.offsetHeight - innerHeight) * (i + .5) / apps.length }); });
+  $('#phones').innerHTML = apps.map(a => `<div class="set ${WIDE.includes(a.id) ? 'wide' : 'tall'}"></div>`).join('');
+  $('#letters').innerHTML = [...'Amine Arous'].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  const keep = Math.max(0, current); current = -1; showApp(keep);
+  build();
+}
+
+let current = -1;
+// Charge les écrans d'une app, seulement quand on s'en approche
+function load(i) {
+  const box = $('#phones').children[i];
+  if (!box || box.children.length) return;
+  box.innerHTML = screensOf(apps[i]).map((src, k) => `<div class="ph"><img src="${src}" alt="${k ? '' : apps[i].name}"></div>`).join('');
+}
+function showApp(i) {
+  if (i === current) return;
+  const a = apps[i];
+  for (let k = i - 2; k <= i + 4; k++) load(k);
+  $('#phones').offsetWidth; // les iPhone ajoutés à l'instant partent bien d'en bas
+  [...$('#phones').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); });
+  $$('#names button').forEach((b, k) => b.classList.toggle('on', k === i));
+  current = i;
+  $('#info').innerHTML = `<span class="serif no">${t('m-app')} ${i + 1} / ${apps.length}</span><img src="${a.icon}" alt=""><h3 class="${kind(a)}" dir="auto">${a.name}</h3><div class="serif tag">${loc(a.tagline)}</div><small>${loc(a.c)} · ${a.y}</small><a href="${a.url}" target="_blank" rel="noopener">${t('feat-cta')}</a>`;
+  if (!still) [...$('#info').children].forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: k * 35, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' }));
+}
+
+/* ---------- Défilement ----------
+   Une seule position « adoucie » (y) suit le défilement réel ; tout est dessiné à partir d'elle. */
+let scenes = [], y = null, running = false;
+// Dessine de 0 à 1 pendant que le haut de `ref` monte de `from` à `to` (en hauteurs d'écran)
+const scene = (ref, from, to, draw) => scenes.push({ ref, from, to, draw, last: null });
+const rise = (el, ref, late = 0) => scene(ref, 1 - late, .68 - late, p => { const e = out(p); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 70}px)`; });
+
+function build() {
+  scenes = [];
+  $$('.rule').forEach(r => scene(r, 1, .5, p => { r.firstElementChild.style.transform = `scaleX(${out(p)})`; r.lastElementChild.style.opacity = clamp(p * 3 - 2); }));
+  // Titres : les mots s'allument un par un
+  $$('[data-words]').forEach(h => { const w = [...h.children]; scene(h, .85, .3, p => w.forEach((s, i) => { const k = clamp(p * (w.length + 1) - i), v = c => Math.round(c + (255 - c) * k); s.style.color = `rgb(${v(58)},${v(64)},${v(68)})`; })); });
+  // Chiffres : l'étoile s'ouvre, le nombre monte
+  $$('#facts > div').forEach((d, i) => {
+    rise(d, d, small.matches ? 0 : i * .06);
+    const n = d.querySelector('.n');
+    scene(d, 1 - i * .04, .5 - i * .04, p => n.textContent = Math.round(FACTS[i] * out(p)));
+    scene(d, 1, 0, p => d.querySelectorAll('.star i').forEach((s, k) => s.style.transform = `rotate(${k * 30 * out(clamp(p * 2)) + p * 90}deg)`));
+  });
+  $$('.end .mail, .end .social').forEach(el => rise(el, el));
+  // Nom géant : la ligne se trace, puis les lettres montent
+  const g = $('#name'), ls = [...$('#letters').children];
+  scene(g, .98, .5, p => {
+    const e = out(clamp(p * 1.6)); g.querySelector('.axis b').style.transform = `scaleX(${e})`; g.querySelector('.ring').style.left = e * 50 + '%';
+    ls.forEach((l, i) => l.style.transform = `translateY(${(1 - out(clamp(p * 1.9 - i * .08))) * 100}%)`);
+  });
+  measure();
+}
+
+function measure() {
+  const vh = innerHeight, max = document.documentElement.scrollHeight - vh - 2;
+  const L = $('#letters'), full = $('#name').clientWidth;
+  if (L.offsetWidth) L.style.fontSize = parseFloat(getComputedStyle(L).fontSize) * full / L.offsetWidth + 'px';
+  $('.brand').style.top = $('.hero h1').offsetTop + 8 + 'px';
+  scenes.forEach(s => { const top = docTop(s.ref); s.b = Math.min(top - vh * s.to, max); s.a = Math.min(top - vh * s.from, s.b - vh * .15); s.last = null; });
+  wake();
+}
+
+function frame() {
+  y = y === null || still ? scrollY : y + (scrollY - y) * .13;
+  if (Math.abs(scrollY - y) < .4) y = scrollY;
+  scenes.forEach(s => { const p = still ? 1 : clamp((y - s.a) / (s.b - s.a)); if (p !== s.last) { s.last = p; s.draw(p); } });
+
+  // Parcours : ça bouge dès le premier défilement, puis on s'arrête sur chaque chapitre
+  const st = $('#years'), u = clamp((y - docTop(st)) / (st.offsetHeight - innerHeight)) * LAST;
+  const i = Math.min(Math.floor(u), LAST - 1), k = still ? Math.round(u - i) : soft(clamp((u - i) / .6)), pos = i + k;
+  $('#axis b').style.transform = `scaleX(${pos / LAST})`;
+  $('#axis .ring').style.left = pos / LAST * 100 + '%';
+  $$('#axis button').forEach((b, n) => { b.classList.toggle('past', n <= pos + .02); b.classList.toggle('now', n === Math.round(pos)); });
+  [...$('#reel').children].forEach((r, n) => { const d = j => +String(JOBS[j].from)[2 + n]; r.style.transform = `translateY(${-(d(i) + (d(i + 1) - d(i)) * k)}em)`; });
+  $$('.chap').forEach((c, n) => { const o = n - pos, a = clamp(1 - Math.abs(o) * 2.2); c.style.opacity = a; c.style.visibility = a ? 'visible' : 'hidden'; c.style.transform = `translateY(${o * 38}vh)`; });
+
+  // Apps : une app par pas de défilement, la liste glisse pour garder l'app active au milieu
+  const ix = $('#index'), v = clamp((y - docTop(ix)) / (ix.offsetHeight - innerHeight)) * apps.length, row = $('#names button').offsetHeight;
+  showApp(Math.min(Math.floor(v), apps.length - 1));
+  $('#names div').style.transform = `translateY(${-clamp(v - .5, 0, apps.length - 1) * row}px)`;
+
+  running = y !== scrollY;
+  if (running) requestAnimationFrame(frame);
+}
+function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+$('#lang').onclick = () => { lang = lang === 'fr' ? 'en' : 'fr'; render(); };
+render();
+addEventListener('scroll', wake, { passive: true });
+addEventListener('resize', measure);
+small.onchange = build;
+new ResizeObserver(measure).observe(document.body);
+// L'arrivée attend les polices, mais jamais plus de 1,5 s
+document.fonts.ready.then(measure);
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+</script>
 </body>
 </html>
